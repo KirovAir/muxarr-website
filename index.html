@@ -273,6 +273,11 @@
           <i class="bi bi-terminal"></i> Docker run
         </button>
       </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-unraid" type="button" role="tab" aria-controls="tab-unraid" aria-selected="false">
+          <i class="bi bi-hdd-stack"></i> Unraid
+        </button>
+      </li>
     </ul>
 
     <div class="tab-content mux-tab-body">
@@ -317,6 +322,19 @@
   --restart unless-stopped \
   ghcr.io/kirovair/muxarr:latest</code></pre>
         </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-unraid" role="tabpanel">
+        <h3 class="h5">Installation</h3>
+        <p>
+          Open the <span class="mux-ui">Apps</span> tab, search for <strong>Muxarr</strong> and click
+          <span class="mux-ui">Install</span>. The template defaults to <code>/mnt/user/appdata/muxarr</code>
+          for config and <code>/mnt/user/media</code> for your library.
+        </p>
+        <p class="mb-0">
+          Mount your library at the same container path your Sonarr and Radarr use, or set a path
+          mapping in Muxarr later. Libraries on other shares get an extra Path entry.
+        </p>
       </div>
 
     </div>
