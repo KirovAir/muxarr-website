@@ -202,8 +202,10 @@
         Untagged tracks are their own case. A file with just one audio track and no language tag is
         almost always the original, so <span class="mux-ui">Assume undetermined language is original language</span>
         (on by default for audio) treats it that way, provided Sonarr or Radarr told Muxarr what the
-        original language is. If you would rather always keep untagged tracks, add
-        <span class="mux-ui">Undetermined</span> to the list.
+        original language is. A file with more audio tracks is different: Muxarr cannot tell which
+        one the untagged track is, so it gets no language, but it is kept as it is when nothing else in
+        the file is the film in its original language (since v0.9.16). If you would rather always keep
+        untagged tracks, add <span class="mux-ui">Undetermined</span> to the list.
       </p>
 
       <h2 id="original">Original Language</h2>
@@ -236,7 +238,7 @@
       <p>The rules, in the order you will meet them:</p>
       <ul>
         <li>A language and the fallbacks under it form a group, and only the highest one the file actually has is kept. You can chain them: German, then Dutch as a fallback, then English as a fallback below that.</li>
-        <li>Commentary tracks and forced subtitles do not count as "having" a language. German commentary alone will not stop the English fallback from being kept, and neither will a German forced-only subtitle.</li>
+        <li>Commentary tracks and forced subtitles do not count as "having" a language. German commentary alone will not stop the English fallback from being kept, and neither will a German forced-only subtitle (unless <span class="mux-ui">Subtitle types</span> is set to forced only, then forced subtitles are what counts).</li>
         <li>A language that is kept for another reason stays. If Original Language is also on your list and the film happens to be in English, the English track is kept even though the English row is a fallback that lost out.</li>
       </ul>
       <p>
@@ -298,6 +300,8 @@
         <dd class="col-sm-9">Drops director's and cast commentary. If commentary is all a language has, it stays: removing it would leave that language with nothing.</dd>
         <dt class="col-sm-3">Remove SDH subtitle tracks</dt>
         <dd class="col-sm-9">Drops the subtitles for deaf and hard-of-hearing viewers when a regular subtitle in the same language exists. A forced subtitle does not count as a regular one, since it only covers foreign dialogue and signs.</dd>
+        <dt class="col-sm-3">Subtitle types</dt>
+        <dd class="col-sm-9"><span class="mux-ui">Full and forced</span> keeps both kinds. <span class="mux-ui">Full only</span> drops forced subtitles, the short ones that only cover foreign dialogue and signs. <span class="mux-ui">Forced only</span> keeps just those, so a language without a forced subtitle ends up with none (since v0.9.16).</dd>
         <dt class="col-sm-3">Remove audio description tracks</dt>
         <dd class="col-sm-9">The audio equivalent: drops narrated tracks for blind and low-vision viewers, unless they are the only option.</dd>
         <dt class="col-sm-3">Exclude audio codecs</dt>

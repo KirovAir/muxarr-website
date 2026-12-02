@@ -135,8 +135,8 @@
       <p>
         The search box matches file paths and titles. The <span class="mux-ui">All Files</span> dropdown has
         the filters you will use most: <span class="mux-ui">Needs Track Removal</span>,
-        <span class="mux-ui">Needs Metadata Fix</span>, <span class="mux-ui">Needs Any Work</span> and
-        <span class="mux-ui">Has Scan Warning</span>. With more than one profile, a second dropdown filters by
+        <span class="mux-ui">Needs Metadata Fix</span>, <span class="mux-ui">Needs Any Work</span>,
+        <span class="mux-ui">Has Scan Warning</span> and <span class="mux-ui">Ignored</span>. With more than one profile, a second dropdown filters by
         profile. <span class="mux-ui">Advanced</span> opens a row of dropdowns for codecs, resolution,
         channel layout, languages, container, bit depth and track structure ("no subtitles", "multiple
         audio", and so on). Every filter is in the URL, so you can bookmark a view.
@@ -148,8 +148,8 @@
         <figcaption class="mux-caption">Selecting rows brings up the bulk actions.</figcaption>
       </figure>
       <p>
-        Tick files and two buttons appear: <span class="mux-ui">Queue N to conversion</span> and
-        <span class="mux-ui">Batch edit N</span>. Tick one row, then hold <kbd>Shift</kbd> and tick another
+        Tick files and three buttons appear: <span class="mux-ui">Queue N to conversion</span>,
+        <span class="mux-ui">Batch edit N</span> and <span class="mux-ui">Ignore N</span>. Tick one row, then hold <kbd>Shift</kbd> and tick another
         to select everything in between. The header checkbox selects the whole page. When a filter is
         active you also get <span class="mux-ui">Queue all</span> and <span class="mux-ui">Batch edit all</span> for
         every matching file, not just the visible page.
@@ -159,6 +159,14 @@
         now (a mount that is offline), and hardlinked files when the profile skips those (normally
         they are not in the Library at all, but a file can become hardlinked after it was scanned).
         The toast tells you how many were skipped and why.
+      </p>
+      <p>
+        <span class="mux-ui">Ignore N</span> is for files you want left exactly as they are (since v0.9.16).
+        An ignored file stays in the Library but is never marked as needing work, so a scan or a
+        Sonarr or Radarr import does not queue it, and anything already queued for it is removed. The
+        <span class="mux-ui">Ignored</span> filter lists them, and there the button reads
+        <span class="mux-ui">Stop ignoring N</span>. You can still queue an ignored file by hand. The setting
+        belongs to the file: a replacement with a different file name starts fresh.
       </p>
 
       <h2 id="details">File details and preview</h2>
@@ -188,6 +196,8 @@
         <dd class="col-sm-9">Decide track by track yourself, see below.</dd>
         <dt class="col-sm-3">Analyze File</dt>
         <dd class="col-sm-9">Re-read just this file from disk.</dd>
+        <dt class="col-sm-3">Ignore File</dt>
+        <dd class="col-sm-9">Leave this file as it is from now on, see <a href="#selecting">above</a>.</dd>
       </dl>
       <p>
         Further down the page you find the file's recent conversions and the raw ffprobe output for

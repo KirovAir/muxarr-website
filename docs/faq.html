@@ -156,7 +156,9 @@
       <p>
         A file with exactly one untagged audio track is treated as the original language, provided
         Muxarr knows what that is and <span class="mux-ui">Assume undetermined language is original language</span>
-        is on (it is by default for audio). With several untagged tracks Muxarr does not guess. To
+        is on (it is by default for audio). With more audio tracks Muxarr does not guess which one the
+        untagged track is, but since v0.9.16 it keeps untagged tracks as they are when nothing else in
+        the file is in the original language. To
         keep untagged tracks unconditionally, add <span class="mux-ui">Undetermined</span> to the language list.
         To fix the tags for a whole season at once, use <a href="library.html#batch">batch edit</a>.
       </p>
