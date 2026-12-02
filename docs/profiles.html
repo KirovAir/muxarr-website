@@ -193,8 +193,9 @@
       </div>
       <p>
         One safety net: Muxarr never leaves a file without audio. If none of the languages on your list
-        is present, it keeps one remaining audio track rather than produce a silent file. That is a last
-        resort, not a choice, so it may well be a dub. When a language you expected is missing, check
+        is present, it keeps one audio track rather than produce a silent file: a regular track before
+        commentary, then the default track, then the first. That is a last resort, not a choice, so it
+        may well be a dub. When a language you expected is missing, check
         the preview before converting. Subtitles can go to zero, that is fine.
       </p>
       <p>
@@ -210,13 +211,15 @@
         <span class="mux-ui">Original Language</span> is a wildcard row rather than a real language. For each
         file it stands for the language that film or show was made in, so an English profile still
         keeps the Japanese track of an anime and the French track of Amélie. It is the reason most
-        people connect Sonarr and Radarr: that is where the original language comes from. Without them,
-        the row matches nothing.
+        people connect Sonarr and Radarr: that is where the original language comes from. Without them
+        Muxarr cannot tell which track is the original, and the row keeps every language.
       </p>
       <p>
         You can see what Muxarr knows on a file's details page, in the <span class="mux-ui">Original Language</span>
         row. Sonarr and Radarr are polled once a day and their webhook also delivers it instantly for
-        new imports.
+        new imports. While a file shows "-" there, the row keeps every language in that file (the
+        commentary, codec and track limit rules still apply). Once Muxarr learns the language, the
+        next scan checks the file against the profile again.
       </p>
 
       <h2 id="fallback">Fallback languages</h2>
@@ -270,8 +273,8 @@
       <p>
         Muxarr knows the variants that actually show up in releases: French (Canada), French (France),
         French (Belgium), Spanish (Spain), Spanish (Latin America), Portuguese (Brazil), Portuguese
-        (Portugal), Chinese (Traditional, Simplified, Hong Kong, Bilingual), Mandarin, Cantonese and
-        Flemish. It reads them from the language tag when a release has a proper one (<code>fr-CA</code>,
+        (Portugal), Chinese (Traditional, Simplified, Hong Kong, Bilingual), Mandarin, Cantonese,
+        Flemish, and Norwegian Bokmål and Nynorsk. It reads them from the language tag when a release has a proper one (<code>fr-CA</code>,
         <code>pt-BR</code>) and from the track name when it does not: "VFQ", "Truefrench", "Latino",
         "Castellano", "Brasileiro" and so on are all recognised.
       </p>

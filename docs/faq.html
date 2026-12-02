@@ -144,12 +144,12 @@
 
       <h3>A foreign film lost its original soundtrack</h3>
       <p>
-        Either <span class="mux-ui">Original Language</span> is missing from the profile's audio list, or Muxarr
-        did not know the original language for that file (see above). Add the row, make sure Sonarr
-        or Radarr is connected, click <span class="mux-ui">Force</span> in the Library (or
+        Most likely <span class="mux-ui">Original Language</span> is missing from the profile's audio list. Add
+        the row, click <span class="mux-ui">Force</span> in the Library (or
         <span class="mux-ui">Analyze File</span> on that one file), and check the preview on the file's page
-        before you queue it again. Muxarr always keeps at least one audio track, so the file is not silent, but
-        it may have kept the dub rather than the original.
+        before you queue it again. With the row in place, a file whose original language Muxarr does
+        not know yet (see above) keeps its audio in every language until it does (since v0.9.15). If
+        Sonarr or Radarr has the wrong original language for a title, Muxarr follows it, so fix it there.
       </p>
 
       <h3>What about tracks with no language tag?</h3>
