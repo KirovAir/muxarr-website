@@ -236,6 +236,13 @@
         <span class="mux-ui">Preview</span> shows the before and after for whichever file you click. Only files
         that actually change are queued.
       </p>
+      <p>
+        The bin at the end of an audio or subtitle row removes that track from every file the row
+        matches (since v0.9.17), for a season where each episode carries the same track you do not
+        want. <span class="mux-ui">Apply To</span> works here too. Removing a track rewrites the file, so it
+        takes longer than an edit to a name or flag, and a file that would be left without audio is
+        skipped.
+      </p>
       <div class="alert alert-secondary" role="alert">
         <i class="bi bi-info-circle me-1"></i>
         Muxarr reads flags such as forced and SDH back from the track name on the next scan. If a
