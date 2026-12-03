@@ -404,6 +404,16 @@
         subtitle names when they rename a file and cannot carry a region.
       </p>
       <p>
+        Bazarr reads <code>Movie.pt.srt</code> as Portuguese. If it is set to Brazilian Portuguese it
+        downloads the subtitle again and you end up with two files. For that case, switch on
+        <span class="mux-ui">Keep the region in file names</span> under
+        <span class="mux-ui">Save as files</span> (since v0.9.21). The file is then written the way
+        Bazarr names it, like <code>Movie.pt-BR.srt</code>, <code>Movie.zh-TW.srt</code> or
+        <code>Movie.es-MX.srt</code>. Files that were saved earlier keep their name. Leave it off if
+        Sonarr or Radarr rename your files: they do not recognise the language in such a name and
+        drop it.
+      </p>
+      <p>
         A file Muxarr deletes or replaces is moved to <code>trash/subtitles</code> in the config folder
         and removed for good after 30 days. The custom conversion does the same per file: tick a
         subtitle file to merge it in, or use the file button on a subtitle to write it out.
