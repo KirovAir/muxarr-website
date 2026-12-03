@@ -112,12 +112,16 @@
         you can pick a different profile as a one-time override without changing anything permanently.
       </p>
       <p>
+        Profiles can share a folder when they are split by original language. See
+        <span class="mux-ui">Only for certain original languages</span> under <a href="#general">General</a>.
+      </p>
+      <p>
         Both save buttons do the same thing to your settings; <span class="mux-ui">Save Settings &amp; Scan</span>
         also starts a library scan right away so the Library reflects the new rules.
       </p>
 
       <h2 id="recipes">Common setups</h2>
-      <p>Five profiles people actually run. Each one is a couple of clicks; the sections after this explain every knob.</p>
+      <p>Six setups people actually run. Each one is a couple of clicks; the sections after this explain every knob.</p>
       <h3>English speaker, keep the original soundtrack of foreign films</h3>
       <ul>
         <li>Audio: <span class="mux-ui">Original Language</span>, then <span class="mux-ui">English</span>. Remove commentary. Default track: Spec compliant.</li>
@@ -132,6 +136,11 @@
       <ul>
         <li>A separate profile pointed at your anime folder.</li>
         <li>Audio: <span class="mux-ui">Japanese</span> only. Subtitles: <span class="mux-ui">English</span>, with per-language <span class="mux-ui">Max tracks: 2</span> (the <i class="bi bi-gear"></i> button on the row) if you want to keep the "signs and songs" track next to the full one.</li>
+      </ul>
+      <h3>Different subtitles for English and French originals</h3>
+      <ul>
+        <li>Three profiles on the same folder. On the General tab the first gets <span class="mux-ui">English</span> under <span class="mux-ui">Only for certain original languages</span>, the second gets <span class="mux-ui">French</span> and the third leaves it off.</li>
+        <li>Audio in all three: <span class="mux-ui">Original Language</span>. Subtitles: English and French in the first, French in the second, and whatever you want for everything else in the third.</li>
       </ul>
       <h3>Smallest files</h3>
       <ul>
@@ -152,6 +161,8 @@
       <dl class="row">
         <dt class="col-sm-3">Monitored Directories</dt>
         <dd class="col-sm-9">The folders this profile scans and manages, as paths inside the Muxarr container. If Docker maps <code>/srv/media/movies</code> on your host to <code>/movies</code> in the container, pick <code>/movies</code>. The folder button lets you browse. Add as many folders as should follow the same rules.</dd>
+        <dt class="col-sm-3">Only for certain original languages</dt>
+        <dd class="col-sm-9">Off, the profile takes every file in its folders. Switch it on and pick one or more languages, and it only takes films and shows made in one of them, which Muxarr knows from Sonarr or Radarr. That lets profiles share a folder: a file goes to the profile that names its original language, and otherwise to the profile without a language. If every profile on the folder names a language and none of them fits, or the original language is not known yet, the file is left alone (since v0.9.19).</dd>
         <dt class="col-sm-3">Skip hardlinked files</dt>
         <dd class="col-sm-9">Leave files with more than one hard link out of scans and conversions. Use it when your download client is still seeding what Sonarr or Radarr imported; see <a href="faq.html#hardlinks">hardlinks and seeding</a>. With this off, hardlinked files are scanned like any other and show a <i class="bi bi-link-45deg"></i> icon in the Library.</dd>
         <dt class="col-sm-3">Clear file title</dt>
