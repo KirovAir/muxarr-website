@@ -75,6 +75,7 @@
               <li><a class="nav-link" href="#extras">Commentary, SDH, codecs</a></li>
               <li><a class="nav-link" href="#default-order">Default track and order</a></li>
               <li><a class="nav-link" href="#names">Track names</a></li>
+              <li><a class="nav-link" href="#subtitle-files">Subtitle files</a></li>
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link" href="library.html">Library and conversions</a></li>
@@ -366,6 +367,36 @@
         track name. Keep <code>{dub}</code> or <code>{flags}</code> in your template, or a dub-specific
         override, or that information is lost after a remux. The editor warns you when it is missing.
       </div>
+
+      <h2 id="subtitle-files">Subtitle files</h2>
+      <p>
+        Bazarr and the arrs save subtitles as separate files next to the video, like
+        <code>Movie.en.srt</code>. Since v0.9.18 Muxarr sees those files and lists them with the tracks of
+        the video, marked <span class="mux-ui">file</span>. The <span class="mux-ui">Subtitle files</span> tab
+        of a profile decides what happens to them.
+      </p>
+      <dl class="row">
+        <dt class="col-sm-3">Leave them</dt>
+        <dd class="col-sm-9">The default. Files stay where they are and nothing inside the video moves out.</dd>
+        <dt class="col-sm-3">Merge into the video</dt>
+        <dd class="col-sm-9">A <code>.srt</code> or <code>.ass</code> file in a language the profile keeps becomes a subtitle track in the video. A file whose subtitle is already in the video is skipped. This needs MKV, so files next to an MP4 are left alone. With <span class="mux-ui">Delete the file once it is in the video</span> off, the file stays next to the video as well.</dd>
+        <dt class="col-sm-3">Save as files</dt>
+        <dd class="col-sm-9">Text subtitles the profile keeps (SRT, ASS, WebVTT and the text format of MP4) are written next to the video and removed from it, so players and Bazarr see each language once. Works for MKV and MP4. If a file with that name is already there, the new one gets a number, like <code>Movie.1.en.srt</code>, unless <span class="mux-ui">Replace a file that has the same name</span> is on.</dd>
+      </dl>
+      <p>
+        The language list goes first: a subtitle the profile removes is removed, whichever choice is
+        made here. Forced and SDH end up in the file name (<code>Movie.en.forced.srt</code>,
+        <code>Movie.en.sdh.srt</code>) and are read back from it when a file is merged in. Picture-based
+        subtitles such as PGS and VobSub always stay inside the video, and so does a subtitle that has
+        no language, because a file needs one in its name. A regional variant is written under its
+        base language (<code>.pt.srt</code> for Brazilian Portuguese): Sonarr and Radarr rebuild
+        subtitle names when they rename a file and cannot carry a region.
+      </p>
+      <p>
+        A file Muxarr deletes or replaces is moved to <code>trash/subtitles</code> in the config folder
+        and removed for good after 30 days. The custom conversion does the same per file: tick a
+        subtitle file to merge it in, or use the file button on a subtitle to write it out.
+      </p>
 
       <div class="mux-docs-pager d-flex justify-content-between">
         <a href="./"><small>Previous</small><i class="bi bi-arrow-left"></i> Getting started</a>
