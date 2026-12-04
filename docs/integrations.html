@@ -184,7 +184,7 @@
         <dt class="col-sm-3">Plex</dt>
         <dd class="col-sm-9">Server URL and your X-Plex-Token. Optionally a library section ID; by default Muxarr then asks Plex to scan only the folder of the converted file, which is quick even for a big library. Leave the section blank to refresh all libraries.</dd>
         <dt class="col-sm-3">Emby, Jellyfin</dt>
-        <dd class="col-sm-9">Server URL and an API key. Optionally a library item ID to refresh only that library; leave it blank to refresh the whole server. <span class="mux-ui">Full metadata refresh</span> re-fetches everything instead of only what is missing, which is slower and rarely needed.</dd>
+        <dd class="col-sm-9">Server URL and an API key. Optionally a library item ID to refresh only that library; leave it blank to refresh the whole server. <span class="mux-ui">Full metadata refresh</span> re-fetches everything instead of only what is missing, which is slower and rarely needed. Jellyfin also has <span class="mux-ui">Refresh only the converted file</span> (from v0.9.22): Jellyfin then rescans just that file, which only works when it sees the file under the same path as Muxarr.</dd>
       </dl>
 
       <h2 id="notifications">Messages: Discord, Telegram and more</h2>
