@@ -230,7 +230,8 @@
           touched. This means you need free space for one extra copy of the largest file you are
           converting.</li>
         <li>The temporary file is probed again and checked against the plan: the right tracks, the
-          right flags, a sane duration. If anything is off, the conversion fails and the original stays
+          right flags, a sane duration, and none of the original's HDR or Dolby Vision data lost on the
+          video (from v0.9.22). If anything is off, the conversion fails and the original stays
           exactly as it was.</li>
         <li>Only then are the files swapped: the original is renamed to <code>.muxbak</code>, the new file
           takes its place, and the backup is deleted. If the swap itself fails halfway, the backup is
