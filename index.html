@@ -278,6 +278,11 @@
           <i class="bi bi-hdd-stack"></i> Unraid
         </button>
       </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-truenas" type="button" role="tab" aria-controls="tab-truenas" aria-selected="false">
+          <i class="bi bi-hdd-network"></i> TrueNAS
+        </button>
+      </li>
     </ul>
 
     <div class="tab-content mux-tab-body">
@@ -334,6 +339,21 @@
         <p class="mb-0">
           Mount your library at the same container path your Sonarr and Radarr use, or set a path
           mapping in Muxarr later. Libraries on other shares get an extra Path entry.
+        </p>
+      </div>
+
+      <div class="tab-pane fade" id="tab-truenas" role="tabpanel">
+        <h3 class="h5">Installation</h3>
+        <p>
+          Go to <span class="mux-ui">Apps</span>, click <span class="mux-ui">Discover Apps</span>, search for
+          <strong>Muxarr</strong> and click <span class="mux-ui">Install</span>. The web UI runs on port
+          <code>30651</code>.
+        </p>
+        <p class="mb-0">
+          Add your media datasets under <span class="mux-ui">Additional Storage</span> as a
+          <span class="mux-ui">Host Path</span>, at the same path your
+          Sonarr and Radarr apps use. Muxarr runs as the <code>apps</code> user (568), so that user needs
+          write access to them.
         </p>
       </div>
 
